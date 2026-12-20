@@ -1,4 +1,4 @@
-#include "document.hpp"
+#include "document/document.hpp"
 
 const std::filesystem::path& Document::GetPath() const{
     return *path;

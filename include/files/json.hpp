@@ -1,4 +1,6 @@
-#include "FileReader.hpp"
-class JSONReader : Reader{
-    std::vector<Document*>& read(std::filesystem::path path, std::vector<Document*>& readstream) override;
+#pragma once
+#include "document/FileReader.hpp"
+class JSONReader : public Reader {
+public:
+    std::vector<std::unique_ptr<Document>>& read(std::filesystem::path path, std::vector<std::unique_ptr<Document>>& readstream) override;
 };

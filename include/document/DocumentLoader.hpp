@@ -7,5 +7,5 @@ class DocumentLoader{
     public:
     explicit DocumentLoader(std::unordered_map<std::string, Reader*> dictionary);
     const std::unordered_map<std::string, Reader*>& GetPreparedDictionary() const;
-    void LoadDocuments(std::vector<std::filesystem::path>& pathes); 
+    std::vector<std::unique_ptr<Document>> LoadDocuments(const std::vector<std::filesystem::path>& paths);
 };

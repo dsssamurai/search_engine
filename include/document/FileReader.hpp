@@ -4,5 +4,5 @@
 class Reader{
     public:
     virtual ~Reader() = default;
-    virtual std::vector<Document*> read(std::filesystem::path path, std::vector<Document*>& readstream) = 0;
+    virtual std::vector<std::unique_ptr<Document>>& read(std::filesystem::path path, std::vector<std::unique_ptr<Document>>& readstream) = 0;
 };
