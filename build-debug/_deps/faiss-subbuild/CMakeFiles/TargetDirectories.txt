@@ -1,0 +1,3 @@
+/home/Andrew/final_project_c++/build-debug/_deps/faiss-subbuild/CMakeFiles/faiss-populate.dir
+/home/Andrew/final_project_c++/build-debug/_deps/faiss-subbuild/CMakeFiles/edit_cache.dir
+/home/Andrew/final_project_c++/build-debug/_deps/faiss-subbuild/CMakeFiles/rebuild_cache.dir

@@ -1,0 +1,3 @@
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/CMakeFiles/pugixml_fetch-populate.dir
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/CMakeFiles/edit_cache.dir
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/CMakeFiles/rebuild_cache.dir

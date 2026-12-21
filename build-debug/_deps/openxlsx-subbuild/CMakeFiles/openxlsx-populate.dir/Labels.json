@@ -1,0 +1,46 @@
+{
+	"sources" : 
+	[
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/CMakeFiles/openxlsx-populate"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/CMakeFiles/openxlsx-populate.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/CMakeFiles/openxlsx-populate-complete.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-build.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-configure.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-download.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-install.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-mkdir.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-patch.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-test.rule"
+		},
+		{
+			"file" : "/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/openxlsx-populate-prefix/src/openxlsx-populate-stamp/openxlsx-populate-update.rule"
+		}
+	],
+	"target" : 
+	{
+		"labels" : 
+		[
+			"openxlsx-populate"
+		],
+		"name" : "openxlsx-populate"
+	}
+}

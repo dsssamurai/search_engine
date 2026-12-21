@@ -1,0 +1,14 @@
+# Target labels
+ pugixml_fetch-populate
+# Source files and their labels
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/CMakeFiles/pugixml_fetch-populate
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/CMakeFiles/pugixml_fetch-populate.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/CMakeFiles/pugixml_fetch-populate-complete.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-build.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-configure.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-download.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-install.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-mkdir.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-patch.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-test.rule
+/home/Andrew/final_project_c++/build-debug/_deps/pugixml_fetch-subbuild/pugixml_fetch-populate-prefix/src/pugixml_fetch-populate-stamp/pugixml_fetch-populate-update.rule

@@ -1,0 +1,381 @@
+Start testing: Dec 22 01:40 +07
+----------------------------------------------------------
+1/14 Testing: EmbeddingTest.KnownCoordinatesForCat
+1/14 Test: EmbeddingTest.KnownCoordinatesForCat
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=EmbeddingTest.KnownCoordinatesForCat" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"EmbeddingTest.KnownCoordinatesForCat" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = EmbeddingTest.KnownCoordinatesForCat
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from EmbeddingTest
+[ RUN      ] EmbeddingTest.KnownCoordinatesForCat
+[       OK ] EmbeddingTest.KnownCoordinatesForCat (0 ms)
+[----------] 1 test from EmbeddingTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"EmbeddingTest.KnownCoordinatesForCat" end time: Dec 22 01:40 +07
+"EmbeddingTest.KnownCoordinatesForCat" time elapsed: 00:00:00
+----------------------------------------------------------
+
+2/14 Testing: FAISSSearcherTest.UsesIdsInsteadOfJsonPositions
+2/14 Test: FAISSSearcherTest.UsesIdsInsteadOfJsonPositions
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=FAISSSearcherTest.UsesIdsInsteadOfJsonPositions" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"FAISSSearcherTest.UsesIdsInsteadOfJsonPositions" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = FAISSSearcherTest.UsesIdsInsteadOfJsonPositions
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from FAISSSearcherTest
+[ RUN      ] FAISSSearcherTest.UsesIdsInsteadOfJsonPositions
+[       OK ] FAISSSearcherTest.UsesIdsInsteadOfJsonPositions (40 ms)
+[----------] 1 test from FAISSSearcherTest (40 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (40 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.06 sec
+----------------------------------------------------------
+Test Passed.
+"FAISSSearcherTest.UsesIdsInsteadOfJsonPositions" end time: Dec 22 01:40 +07
+"FAISSSearcherTest.UsesIdsInsteadOfJsonPositions" time elapsed: 00:00:00
+----------------------------------------------------------
+
+3/14 Testing: CSVReaderTest.ReadsQuotedCommaAndReorderedColumns
+3/14 Test: CSVReaderTest.ReadsQuotedCommaAndReorderedColumns
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=CSVReaderTest.ReadsQuotedCommaAndReorderedColumns" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"CSVReaderTest.ReadsQuotedCommaAndReorderedColumns" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = CSVReaderTest.ReadsQuotedCommaAndReorderedColumns
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from CSVReaderTest
+[ RUN      ] CSVReaderTest.ReadsQuotedCommaAndReorderedColumns
+[       OK ] CSVReaderTest.ReadsQuotedCommaAndReorderedColumns (0 ms)
+[----------] 1 test from CSVReaderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.03 sec
+----------------------------------------------------------
+Test Passed.
+"CSVReaderTest.ReadsQuotedCommaAndReorderedColumns" end time: Dec 22 01:40 +07
+"CSVReaderTest.ReadsQuotedCommaAndReorderedColumns" time elapsed: 00:00:00
+----------------------------------------------------------
+
+4/14 Testing: JSONReaderTest.ReadsArrayInOrder
+4/14 Test: JSONReaderTest.ReadsArrayInOrder
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=JSONReaderTest.ReadsArrayInOrder" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"JSONReaderTest.ReadsArrayInOrder" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = JSONReaderTest.ReadsArrayInOrder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from JSONReaderTest
+[ RUN      ] JSONReaderTest.ReadsArrayInOrder
+[       OK ] JSONReaderTest.ReadsArrayInOrder (4 ms)
+[----------] 1 test from JSONReaderTest (5 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (5 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"JSONReaderTest.ReadsArrayInOrder" end time: Dec 22 01:40 +07
+"JSONReaderTest.ReadsArrayInOrder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+5/14 Testing: XLSXReaderTest.ReadsOnlyFirstSheetByColumnName
+5/14 Test: XLSXReaderTest.ReadsOnlyFirstSheetByColumnName
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=XLSXReaderTest.ReadsOnlyFirstSheetByColumnName" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"XLSXReaderTest.ReadsOnlyFirstSheetByColumnName" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = XLSXReaderTest.ReadsOnlyFirstSheetByColumnName
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from XLSXReaderTest
+[ RUN      ] XLSXReaderTest.ReadsOnlyFirstSheetByColumnName
+[       OK ] XLSXReaderTest.ReadsOnlyFirstSheetByColumnName (6 ms)
+[----------] 1 test from XLSXReaderTest (6 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (6 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.02 sec
+----------------------------------------------------------
+Test Passed.
+"XLSXReaderTest.ReadsOnlyFirstSheetByColumnName" end time: Dec 22 01:40 +07
+"XLSXReaderTest.ReadsOnlyFirstSheetByColumnName" time elapsed: 00:00:00
+----------------------------------------------------------
+
+6/14 Testing: DocumentLoaderTest.ChoosesReaderAndPreservesOrder
+6/14 Test: DocumentLoaderTest.ChoosesReaderAndPreservesOrder
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=DocumentLoaderTest.ChoosesReaderAndPreservesOrder" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"DocumentLoaderTest.ChoosesReaderAndPreservesOrder" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DocumentLoaderTest.ChoosesReaderAndPreservesOrder
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DocumentLoaderTest
+[ RUN      ] DocumentLoaderTest.ChoosesReaderAndPreservesOrder
+[       OK ] DocumentLoaderTest.ChoosesReaderAndPreservesOrder (0 ms)
+[----------] 1 test from DocumentLoaderTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"DocumentLoaderTest.ChoosesReaderAndPreservesOrder" end time: Dec 22 01:40 +07
+"DocumentLoaderTest.ChoosesReaderAndPreservesOrder" time elapsed: 00:00:00
+----------------------------------------------------------
+
+7/14 Testing: DocumentTest.StoresFields
+7/14 Test: DocumentTest.StoresFields
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=DocumentTest.StoresFields" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"DocumentTest.StoresFields" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = DocumentTest.StoresFields
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from DocumentTest
+[ RUN      ] DocumentTest.StoresFields
+[       OK ] DocumentTest.StoresFields (0 ms)
+[----------] 1 test from DocumentTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"DocumentTest.StoresFields" end time: Dec 22 01:40 +07
+"DocumentTest.StoresFields" time elapsed: 00:00:00
+----------------------------------------------------------
+
+8/14 Testing: SpellcheckerTest.FixesSubstitution
+8/14 Test: SpellcheckerTest.FixesSubstitution
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=SpellcheckerTest.FixesSubstitution" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"SpellcheckerTest.FixesSubstitution" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SpellcheckerTest.FixesSubstitution
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpellcheckerTest
+[ RUN      ] SpellcheckerTest.FixesSubstitution
+[       OK ] SpellcheckerTest.FixesSubstitution (0 ms)
+[----------] 1 test from SpellcheckerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SpellcheckerTest.FixesSubstitution" end time: Dec 22 01:40 +07
+"SpellcheckerTest.FixesSubstitution" time elapsed: 00:00:00
+----------------------------------------------------------
+
+9/14 Testing: SpellcheckerTest.BreaksTieByFrequency
+9/14 Test: SpellcheckerTest.BreaksTieByFrequency
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=SpellcheckerTest.BreaksTieByFrequency" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"SpellcheckerTest.BreaksTieByFrequency" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SpellcheckerTest.BreaksTieByFrequency
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SpellcheckerTest
+[ RUN      ] SpellcheckerTest.BreaksTieByFrequency
+[       OK ] SpellcheckerTest.BreaksTieByFrequency (0 ms)
+[----------] 1 test from SpellcheckerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SpellcheckerTest.BreaksTieByFrequency" end time: Dec 22 01:40 +07
+"SpellcheckerTest.BreaksTieByFrequency" time elapsed: 00:00:00
+----------------------------------------------------------
+
+10/14 Testing: SearcherTest.RanksByOccurrencesAndIgnoresTitles
+10/14 Test: SearcherTest.RanksByOccurrencesAndIgnoresTitles
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=SearcherTest.RanksByOccurrencesAndIgnoresTitles" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"SearcherTest.RanksByOccurrencesAndIgnoresTitles" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearcherTest.RanksByOccurrencesAndIgnoresTitles
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearcherTest
+[ RUN      ] SearcherTest.RanksByOccurrencesAndIgnoresTitles
+[       OK ] SearcherTest.RanksByOccurrencesAndIgnoresTitles (0 ms)
+[----------] 1 test from SearcherTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearcherTest.RanksByOccurrencesAndIgnoresTitles" end time: Dec 22 01:40 +07
+"SearcherTest.RanksByOccurrencesAndIgnoresTitles" time elapsed: 00:00:00
+----------------------------------------------------------
+
+11/14 Testing: SearcherTest.KeepsInputOrderOnTie
+11/14 Test: SearcherTest.KeepsInputOrderOnTie
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=SearcherTest.KeepsInputOrderOnTie" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"SearcherTest.KeepsInputOrderOnTie" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearcherTest.KeepsInputOrderOnTie
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearcherTest
+[ RUN      ] SearcherTest.KeepsInputOrderOnTie
+[       OK ] SearcherTest.KeepsInputOrderOnTie (0 ms)
+[----------] 1 test from SearcherTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearcherTest.KeepsInputOrderOnTie" end time: Dec 22 01:40 +07
+"SearcherTest.KeepsInputOrderOnTie" time elapsed: 00:00:00
+----------------------------------------------------------
+
+12/14 Testing: SearcherTest.TopAppliedAfterRanking
+12/14 Test: SearcherTest.TopAppliedAfterRanking
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=SearcherTest.TopAppliedAfterRanking" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"SearcherTest.TopAppliedAfterRanking" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = SearcherTest.TopAppliedAfterRanking
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from SearcherTest
+[ RUN      ] SearcherTest.TopAppliedAfterRanking
+[       OK ] SearcherTest.TopAppliedAfterRanking (0 ms)
+[----------] 1 test from SearcherTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"SearcherTest.TopAppliedAfterRanking" end time: Dec 22 01:40 +07
+"SearcherTest.TopAppliedAfterRanking" time elapsed: 00:00:00
+----------------------------------------------------------
+
+13/14 Testing: PrinterTest.PrintsStatisticsWithoutSimilarity
+13/14 Test: PrinterTest.PrintsStatisticsWithoutSimilarity
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=PrinterTest.PrintsStatisticsWithoutSimilarity" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"PrinterTest.PrintsStatisticsWithoutSimilarity" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = PrinterTest.PrintsStatisticsWithoutSimilarity
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from PrinterTest
+[ RUN      ] PrinterTest.PrintsStatisticsWithoutSimilarity
+[       OK ] PrinterTest.PrintsStatisticsWithoutSimilarity (0 ms)
+[----------] 1 test from PrinterTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (0 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"PrinterTest.PrintsStatisticsWithoutSimilarity" end time: Dec 22 01:40 +07
+"PrinterTest.PrintsStatisticsWithoutSimilarity" time elapsed: 00:00:00
+----------------------------------------------------------
+
+14/14 Testing: TokenizerTest.SplitsPunctuationAndLowercases
+14/14 Test: TokenizerTest.SplitsPunctuationAndLowercases
+Command: "/home/Andrew/final_project_c++/build-debug/tests/search_tests" "--gtest_filter=TokenizerTest.SplitsPunctuationAndLowercases" "--gtest_also_run_disabled_tests"
+Directory: /home/Andrew/final_project_c++/build-debug/tests
+"TokenizerTest.SplitsPunctuationAndLowercases" start time: Dec 22 01:40 +07
+Output:
+----------------------------------------------------------
+Running main() from /home/Andrew/final_project_c++/build-debug/_deps/googletest-src/googletest/src/gtest_main.cc
+Note: Google Test filter = TokenizerTest.SplitsPunctuationAndLowercases
+[==========] Running 1 test from 1 test suite.
+[----------] Global test environment set-up.
+[----------] 1 test from TokenizerTest
+[ RUN      ] TokenizerTest.SplitsPunctuationAndLowercases
+[       OK ] TokenizerTest.SplitsPunctuationAndLowercases (0 ms)
+[----------] 1 test from TokenizerTest (0 ms total)
+
+[----------] Global test environment tear-down
+[==========] 1 test from 1 test suite ran. (1 ms total)
+[  PASSED  ] 1 test.
+<end of output>
+Test time =   0.01 sec
+----------------------------------------------------------
+Test Passed.
+"TokenizerTest.SplitsPunctuationAndLowercases" end time: Dec 22 01:40 +07
+"TokenizerTest.SplitsPunctuationAndLowercases" time elapsed: 00:00:00
+----------------------------------------------------------
+
+End testing: Dec 22 01:40 +07
