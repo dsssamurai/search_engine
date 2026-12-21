@@ -22,7 +22,7 @@ struct Searcher::Impl {
 
         for (const auto& document : readstream) {
             const auto tokens = Tokenizer::tokenize(document->GetContent());
-            DocumentStatistics stats{document.get(), {}, tokens.size()}; //tokens.size() понадобится для подсчета доли
+            DocumentStatistics stats{document.get(), {}, tokens.size()};
 
             for (const auto& token : tokens) {
                 ++stats.frequencies[token];
