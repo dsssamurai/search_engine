@@ -1,3 +1,0 @@
-/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/CMakeFiles/openxlsx-populate.dir
-/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/CMakeFiles/edit_cache.dir
-/home/Andrew/final_project_c++/build-debug/_deps/openxlsx-subbuild/CMakeFiles/rebuild_cache.dir

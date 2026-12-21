@@ -1,5 +1,0 @@
-if(EXISTS "/home/Andrew/final_project_c++/build-debug/tests/search_tests[1]_tests.cmake")
-  include("/home/Andrew/final_project_c++/build-debug/tests/search_tests[1]_tests.cmake")
-else()
-  add_test(search_tests_NOT_BUILT search_tests_NOT_BUILT)
-endif()

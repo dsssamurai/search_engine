@@ -1,2 +1,0 @@
-/usr/bin/ar qc libsearch_lib.a CMakeFiles/search_lib.dir/src/document/DocumentLoader.cpp.o CMakeFiles/search_lib.dir/src/document/document.cpp.o CMakeFiles/search_lib.dir/src/files/csv.cpp.o CMakeFiles/search_lib.dir/src/files/json.cpp.o CMakeFiles/search_lib.dir/src/files/xlsx.cpp.o CMakeFiles/search_lib.dir/src/search/FAISSsearcher.cpp.o CMakeFiles/search_lib.dir/src/search/embedings.cpp.o CMakeFiles/search_lib.dir/src/search/searcher.cpp.o CMakeFiles/search_lib.dir/src/search/spellchecker.cpp.o
-/usr/bin/ranlib libsearch_lib.a
