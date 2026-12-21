@@ -9,58 +9,40 @@
 #include <utility>
 #include <vector>
 
-std::vector<std::unique_ptr<Document>>& JSONReader::read(
-    std::filesystem::path path,
-    std::vector<std::unique_ptr<Document>>& readstream
-) {
-    const auto sourcePath = std::make_shared<std::filesystem::path>(path);
-
+std::vector<std::unique_ptr<Document>>& JSONReader::read(std::filesystem::path path, std::vector<std::unique_ptr<Document>>& readstream) {
     std::ifstream input(path, std::ios::binary);
     if (!input.is_open()) {
         throw std::runtime_error("Не удалось открыть файл " + path.string());
     }
 
     nlohmann::json root;
-    try {
+    try { //ошибки разбора кидает сама библиотека, я только дописываю имя файла
         input.exceptions(std::ios::badbit);
         root = nlohmann::json::parse(input);
-        if (input.bad() || (input.fail() && !input.eof())) {
-            throw std::runtime_error("Ошибка чтения");
-        }
     } catch (const std::exception& error) {
         throw std::runtime_error(path.string() + ": " + error.what());
     }
-
     if (!root.is_array()) {
         throw std::runtime_error("В файле " + path.string() + " ожидался массив документов");
     }
 
+    const auto sourcePath = std::make_shared<std::filesystem::path>(path);
     for (std::size_t i = 0; i < root.size(); ++i) {
-        auto& row = root.at(i); //аналог обращения по индексу
-        const auto location = path.string() + ": запись " + std::to_string(i + 1);
-
+        auto& row = root[i];
+        const auto where = path.string() + ": запись " + std::to_string(i + 1); //чтобы было понятно, где ошибка
         if (!row.is_object()) {
-            throw std::runtime_error(location + " должна быть JSON-объектом");
+            throw std::runtime_error(where + " должна быть JSON-объектом");
         }
-
-        const bool title_in_row = row.contains("title");
-        const bool content_in_row = row.contains("content");
-        if (!title_in_row || !content_in_row) {
-            throw std::runtime_error(location + ": отсутствует поле title или content");
+        if (!row.contains("title") || !row.contains("content")) {
+            throw std::runtime_error(where + ": отсутствует поле title или content");
         }
-
-        auto& title_val = row.at("title");
-        auto& content_val = row.at("content");
-        if (!title_val.is_string() || !content_val.is_string()) {
-            throw std::runtime_error(location + ": поля title и content должны быть строками");
+        if (!row["title"].is_string() || !row["content"].is_string()) {
+            throw std::runtime_error(where + ": поля title и content должны быть строками");
         }
-
-        auto& title = title_val.get_ref<std::string&>();
-        auto& content = content_val.get_ref<std::string&>();
-        readstream.push_back(std::make_unique<Document>(
-            sourcePath, std::move(title), std::move(content)
-        ));
+        //get_ref дает ссылку на строку внутри json, поэтому ее можно забрать move-ом без копии
+        auto& title = row["title"].get_ref<std::string&>();
+        auto& content = row["content"].get_ref<std::string&>();
+        readstream.push_back(std::make_unique<Document>(sourcePath, std::move(title), std::move(content)));
     }
-
     return readstream;
 }
