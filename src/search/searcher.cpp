@@ -2,7 +2,6 @@
 
 #include <algorithm>
 #include <unordered_map>
-#include <unordered_set>
 
 #include "search/spellchecker.hpp"
 #include "search/tokenizer.hpp"
@@ -42,32 +41,9 @@ struct Searcher::Impl {
 
     SearchResponse search(std::string_view query, std::size_t top) const {
         SearchResponse response;
-        const auto tokens = Tokenizer::tokenize(query);
-
-        std::vector<std::string> queryTokens;
-        std::unordered_set<std::string> seenInput;
-        std::unordered_set<std::string> seen;
-
-        for (const auto& token : tokens) {
-            if (!seenInput.insert(token).second) {
-                continue;
-            }
-            std::string corrected = token;
-            if (vocabulary.find(token) == vocabulary.end()) {
-                corrected = spellchecker->remove_mistakes(token);
-
-                if (corrected.empty()) {
-                    response.spellingMessages.push_back("excluded: " + token);
-                    continue;
-                }
-
-                response.spellingMessages.push_back("corrected: " + token + " -> " + corrected);
-            }
-
-            if (seen.insert(corrected).second) {
-                queryTokens.push_back(std::move(corrected));
-            }
-        }
+        const auto queryTokens = spellchecker->prepareQuery(
+            query, vocabulary, response.spellingMessages
+        );
 
         auto& results = response.results;
         for (const auto& stats : documentStats) {

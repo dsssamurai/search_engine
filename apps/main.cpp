@@ -19,6 +19,7 @@
 #include "files/xlsx.hpp"
 
 #include "search/searcher.hpp"
+#include "search/FAISSsearcher.hpp"
 #include "search/printer.hpp"
 
 int main(int argc, char* argv[])
@@ -29,6 +30,7 @@ int main(int argc, char* argv[])
         std::string query;
         std::size_t top = 0;
         bool hasQuery = false;
+        std::filesystem::path indexDirectory;
 
         for (int i = 1; i < argc; ++i)
         {
@@ -46,6 +48,22 @@ int main(int argc, char* argv[])
                 {
                     paths.emplace_back(argv[++i]);
                 }
+            }
+            else if (arg == "--index")
+            {
+                if (!indexDirectory.empty())
+                {
+                    throw std::runtime_error(
+                        "Параметр --index указан повторно");
+                }
+
+                if (i + 1 >= argc || argv[i + 1][0] == '-' || argv[i + 1][0] == '\0')
+                {
+                    throw std::runtime_error(
+                        "После --index необходимо указать каталог");
+                }
+
+                indexDirectory = argv[++i];
             }
             else if (arg == "--query")
             {
@@ -108,10 +126,16 @@ int main(int argc, char* argv[])
             }
         }
 
-        if (paths.empty())
+        if (!paths.empty() && !indexDirectory.empty())
         {
             throw std::runtime_error(
-                "Не указан обязательный параметр --docs");
+                "Нельзя одновременно указывать --docs и --index");
+        }
+
+        if (paths.empty() && indexDirectory.empty())
+        {
+            throw std::runtime_error(
+                "Укажите --docs или --index");
         }
 
         if (!hasQuery)
@@ -119,12 +143,21 @@ int main(int argc, char* argv[])
             throw std::runtime_error(
                 "Не указан обязательный параметр --query");
         }
+
+        if (!indexDirectory.empty())
+        {
+            FAISSSearcher searcher(indexDirectory);
+            Printer::Print(searcher.search(query, top));
+            return 0;
+        }
+
         CSVReader csv;
         JSONReader json;
         XLSXReader xlsx;
         std::unordered_map<std::string, Reader*> dictionary = {{".csv", &csv}, {".json", &json},{".xlsx", &xlsx}};
         DocumentLoader loader(std::move(dictionary));
         std::vector<std::unique_ptr<Document>> documents = loader.LoadDocuments(paths);
+
         Searcher searcher = Searcher(documents);
         Printer::Print(searcher.search(query, top));
         return 0;

@@ -47,7 +47,16 @@ public:
                       << " of " << current_ans.tokenCount
                       << " tokens ("
                       << std::fixed << std::setprecision(2)
-                      << percent << "%)\n\n";
+                      << percent << "%)\n";
+
+            if (current_ans.similarity.has_value())
+            {
+                std::cout << "   similarity: "
+                          << std::fixed << std::setprecision(6)
+                          << *current_ans.similarity << '\n';
+            }
+
+            std::cout << '\n';
         }
     }
 };

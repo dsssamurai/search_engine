@@ -56,6 +56,28 @@ if(NOT TARGET nlohmann_json::nlohmann_json)
     FetchContent_MakeAvailable(nlohmann_json)
 endif()
 
+find_package(OpenMP REQUIRED COMPONENTS CXX)
+find_package(faiss CONFIG QUIET)
+if(NOT TARGET faiss)
+    if(CMAKE_VERSION VERSION_LESS 3.24)
+        message(FATAL_ERROR "Building FAISS 1.13.2 requires CMake 3.24 or newer. Alternatively, install the FAISS package.")
+    endif()
+
+    # Keep FAISS build options local so the project's CTest tests stay enabled.
+    function(fetch_cpu_faiss)
+        set(FAISS_ENABLE_GPU OFF)
+        set(FAISS_ENABLE_PYTHON OFF)
+        set(FAISS_ENABLE_EXTRAS OFF)
+        set(FAISS_ENABLE_MKL OFF)
+        set(BUILD_TESTING OFF)
+        FetchContent_Declare(faiss
+            URL https://codeload.github.com/facebookresearch/faiss/tar.gz/refs/tags/v1.13.2
+        )
+        FetchContent_MakeAvailable(faiss)
+    endfunction()
+    fetch_cpu_faiss()
+endif()
+
 file(GLOB_RECURSE SEARCH_SOURCES CONFIGURE_DEPENDS
     "${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp"
 )
@@ -63,6 +85,7 @@ add_library(search_lib STATIC ${SEARCH_SOURCES})
 target_compile_features(search_lib PUBLIC cxx_std_17)
 target_include_directories(search_lib PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(search_lib PRIVATE
+    faiss
     rapidcsv::rapidcsv
     rapidfuzz::rapidfuzz
     OpenXLSX::OpenXLSX
@@ -74,11 +97,3 @@ target_link_libraries(search PRIVATE search_lib)
 set_target_properties(search PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/apps"
 )
-
-if(MSVC)
-    target_compile_options(search_lib PRIVATE /W4)
-    target_compile_options(search PRIVATE /W4)
-elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
-    target_compile_options(search_lib PRIVATE -Wall -Wextra)
-    target_compile_options(search PRIVATE -Wall -Wextra)
-endif()

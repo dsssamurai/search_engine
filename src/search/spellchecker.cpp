@@ -1,4 +1,6 @@
 #include "search/spellchecker.hpp"
+#include "search/tokenizer.hpp"
+#include <unordered_set>
 #include <tuple>
 #include <string_view>
 #include <algorithm>
@@ -37,4 +39,40 @@ std::string Spellchecker::remove_mistakes(const std::string& token) const {
     }
 
     return std::string(best_word);
+}
+
+std::vector<std::string> Spellchecker::prepareQuery(
+    std::string_view query,
+    const std::unordered_map<std::string, int>& vocabulary,
+    std::vector<std::string>& spellingMessages
+) const {
+    const auto tokens = Tokenizer::tokenize(query);
+
+    std::vector<std::string> queryTokens;
+    std::unordered_set<std::string> seenInput;
+    std::unordered_set<std::string> seen;
+
+    for (const auto& token : tokens) {
+        if (!seenInput.insert(token).second) {
+            continue;
+        }
+
+        std::string corrected = token;
+        if (vocabulary.find(token) == vocabulary.end()) {
+            corrected = remove_mistakes(token);
+
+            if (corrected.empty()) {
+                spellingMessages.push_back("excluded: " + token);
+                continue;
+            }
+
+            spellingMessages.push_back("corrected: " + token + " -> " + corrected);
+        }
+
+        if (seen.insert(corrected).second) {
+            queryTokens.push_back(std::move(corrected));
+        }
+    }
+
+    return queryTokens;
 }
