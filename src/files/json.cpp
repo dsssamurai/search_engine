@@ -16,7 +16,7 @@ std::vector<std::unique_ptr<Document>>& JSONReader::read(std::filesystem::path p
     }
 
     nlohmann::json root;
-    try { //ошибки разбора кидает сама библиотека, я только дописываю имя файла
+    try { //ошибки разбора кидает сама библиотека
         input.exceptions(std::ios::badbit);
         root = nlohmann::json::parse(input);
     } catch (const std::exception& error) {
@@ -29,7 +29,7 @@ std::vector<std::unique_ptr<Document>>& JSONReader::read(std::filesystem::path p
     const auto sourcePath = std::make_shared<std::filesystem::path>(path);
     for (std::size_t i = 0; i < root.size(); ++i) {
         auto& row = root[i];
-        const auto where = path.string() + ": запись " + std::to_string(i + 1); //чтобы было понятно, где ошибка
+        const auto where = path.string() + ": запись " + std::to_string(i + 1);
         if (!row.is_object()) {
             throw std::runtime_error(where + " должна быть JSON-объектом");
         }
@@ -39,7 +39,7 @@ std::vector<std::unique_ptr<Document>>& JSONReader::read(std::filesystem::path p
         if (!row["title"].is_string() || !row["content"].is_string()) {
             throw std::runtime_error(where + ": поля title и content должны быть строками");
         }
-        //get_ref дает ссылку на строку внутри json, поэтому ее можно забрать move-ом без копии
+        //можно замувать, учитывая что документ поддерживает
         auto& title = row["title"].get_ref<std::string&>();
         auto& content = row["content"].get_ref<std::string&>();
         readstream.push_back(std::make_unique<Document>(sourcePath, std::move(title), std::move(content)));
