@@ -64,10 +64,14 @@ static void LoadDocuments(const std::filesystem::path& path, std::unordered_map<
             DocumentInfo info{std::move(document), {}, tokens.size()};
             for (const auto& token : tokens) {
                 ++info.frequencies[token];
-                ++vocabulary[token];
             }
-            if (documents.emplace(id, std::move(info)).second) { //повторный id пропускаем
-                order.push_back(id);
+            const auto [it, inserted] = documents.emplace(id, std::move(info));
+            if (!inserted) { //повторный id пропускаем
+                continue;
+            }
+            order.push_back(id);
+            for (const auto& [token, count] : it->second.frequencies) { //в словарь только принятые документы
+                vocabulary[token] += static_cast<int>(count);
             }
         }
     } catch (const nlohmann::json::exception&) { //нет поля или не тот тип
