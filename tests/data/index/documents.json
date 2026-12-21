@@ -1,0 +1,4 @@
+[
+  {"id":42, "file":"pets.csv", "title":"First", "content":"cat milk"},
+  {"id":88, "file":"cats.json", "title":"Second", "content":"cats"}
+]

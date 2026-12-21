@@ -31,6 +31,7 @@ int main(int argc, char* argv[])
         std::size_t top = 0;
         bool hasQuery = false;
         std::filesystem::path indexDirectory;
+        std::filesystem::path dumpFile;
 
         for (int i = 1; i < argc; ++i)
         {
@@ -64,6 +65,22 @@ int main(int argc, char* argv[])
                 }
 
                 indexDirectory = argv[++i];
+            }
+            else if (arg == "--dump")
+            {
+                if (!dumpFile.empty())
+                {
+                    throw std::runtime_error(
+                        "Параметр --dump указан повторно");
+                }
+
+                if (i + 1 >= argc || argv[i + 1][0] == '-' || argv[i + 1][0] == '\0')
+                {
+                    throw std::runtime_error(
+                        "После --dump необходимо указать файл");
+                }
+
+                dumpFile = argv[++i];
             }
             else if (arg == "--query")
             {
@@ -138,7 +155,13 @@ int main(int argc, char* argv[])
                 "Укажите --docs или --index");
         }
 
-        if (!hasQuery)
+        if (!dumpFile.empty() && indexDirectory.empty())
+        {
+            throw std::runtime_error(
+                "Параметр --dump работает только вместе с --index");
+        }
+
+        if (!hasQuery && dumpFile.empty())
         {
             throw std::runtime_error(
                 "Не указан обязательный параметр --query");
@@ -147,7 +170,17 @@ int main(int argc, char* argv[])
         if (!indexDirectory.empty())
         {
             FAISSSearcher searcher(indexDirectory);
-            Printer::Print(searcher.search(query, top));
+
+            if (!dumpFile.empty())
+            {
+                searcher.Dump(dumpFile);
+            }
+
+            if (hasQuery)
+            {
+                Printer::Print(searcher.search(query, top));
+            }
+
             return 0;
         }
 

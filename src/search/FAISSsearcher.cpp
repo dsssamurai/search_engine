@@ -27,6 +27,7 @@ struct FAISSSearcher::Impl {
 
     std::unique_ptr<faiss::Index> index;
     std::unordered_map<faiss::idx_t, DocumentStatistics> documentStats;
+    std::vector<faiss::idx_t> order; // порядок документов в documents.json
     std::unordered_map<std::string, int> vocabulary;
     std::unique_ptr<Spellchecker> spellchecker;
 
@@ -104,13 +105,37 @@ struct FAISSSearcher::Impl {
                     ++vocabulary[token];
                 }
 
-                documentStats.emplace(id, std::move(stats));
+                if (documentStats.emplace(id, std::move(stats)).second) {
+                    order.push_back(id);
+                }
             }
         }
         catch (const nlohmann::json::exception&) {
             throw std::runtime_error(
                 "Ошибка разбора JSON-файла: " + path.string()
             );
+        }
+    }
+
+    void Dump(const fs::path& path) const {
+        std::ofstream output(path);
+
+        if (!output) {
+            throw std::runtime_error(
+                "Не удалось открыть файл для записи: " + path.string()
+            );
+        }
+
+        for (const auto id : order) {
+            const auto& document = documentStats.at(id).document;
+            output << "file: " << document.GetPath().string() << '\n'
+                   << "content: " << document.GetContent() << "\n\n";
+        }
+
+        output.flush();
+
+        if (!output) {
+            throw std::runtime_error("Ошибка записи файла: " + path.string());
         }
     }
 
@@ -163,6 +188,10 @@ FAISSSearcher::FAISSSearcher(const fs::path& directory)
     : impl_(std::make_unique<Impl>(directory)) {}
 
 FAISSSearcher::~FAISSSearcher() = default;
+
+void FAISSSearcher::Dump(const fs::path& output) const {
+    impl_->Dump(output);
+}
 
 SearchResponse FAISSSearcher::search(std::string_view query, std::size_t top) const {
     return impl_->search(query, top);

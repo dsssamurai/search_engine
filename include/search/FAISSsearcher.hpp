@@ -11,6 +11,9 @@ public:
 
     ~FAISSSearcher();
 
+    // Выгружает имя файла и контент каждого документа индекса.
+    void Dump(const std::filesystem::path& output) const;
+
     SearchResponse search(
         std::string_view query,
         std::size_t top = 0
