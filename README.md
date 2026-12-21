@@ -82,6 +82,12 @@ cmake --build build-debug -j4
 ctest --test-dir build-debug --output-on-failure
 ```
 
+Запустить один тест или группу:
+
+```bash
+ctest --test-dir build-debug -R DocumentLoaderTest --output-on-failure
+```
+
 ## Что где лежит
 
 ```text
