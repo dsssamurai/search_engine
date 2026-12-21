@@ -1,4 +1,4 @@
-"#include "files/xlsx.hpp"
+#include "files/xlsx.hpp"
 
 #include <OpenXLSX.hpp>
 
@@ -8,6 +8,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 std::vector<std::unique_ptr<Document>>& XLSXReader::read(
@@ -35,10 +36,10 @@ std::vector<std::unique_ptr<Document>>& XLSXReader::read(
     const auto rowCount = sheet.rowCount();
     const auto columnCount = sheet.columnCount();
 
-    int titleColumn = 0;
-    int contentColumn = 0;
+    std::uint16_t titleColumn = 0;
+    std::uint16_t contentColumn = 0;
     //увы функции аналогичной GetColumn нет(((
-    for (int column = 1; column <= columnCount; ++column) {
+    for (std::uint16_t column = 1; column <= columnCount; ++column) {
         const OpenXLSX::XLCellValue value = sheet.cell(1, column).value();
         if (value.type() != OpenXLSX::XLValueType::String) {
             continue;
@@ -59,7 +60,7 @@ std::vector<std::unique_ptr<Document>>& XLSXReader::read(
         throw std::runtime_error("В файле " + fileName + " нет колонки content");
     }
 
-    for (int row = 2; row <= rowCount; ++row) {
+    for (std::uint32_t row = 2; row <= rowCount; ++row) {
         const OpenXLSX::XLCellValue titleValue = sheet.cell(row, titleColumn).value();
         const OpenXLSX::XLCellValue contentValue = sheet.cell(row, contentColumn).value();
 
@@ -89,7 +90,9 @@ std::vector<std::unique_ptr<Document>>& XLSXReader::read(
             content = contentValue.get<std::string>();
         }
 
-        readstream.push_back(std::make_unique<Document>(sourcePath, title, content));
+        readstream.push_back(std::make_unique<Document>(
+            sourcePath, std::move(title), std::move(content)
+        ));
     }
 
     return readstream;

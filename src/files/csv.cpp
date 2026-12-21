@@ -1,4 +1,4 @@
-"#include "files/csv.hpp"
+#include "files/csv.hpp"
 
 #include <rapidcsv.h>
 
@@ -8,6 +8,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 std::vector<std::unique_ptr<Document>>& CSVReader::read(
@@ -19,7 +20,12 @@ std::vector<std::unique_ptr<Document>>& CSVReader::read(
         throw std::runtime_error("Не удалось открыть файл " + path.string());
     }
 
-    rapidcsv::Document csv(input, rapidcsv::LabelParams(0, -1)); //подключаем функционал для работы с доком, предполагаю, что первая строка - заголовки
+    rapidcsv::SeparatorParams separator;
+    separator.mQuotedLinebreaks = true;
+    rapidcsv::Document csv(input, rapidcsv::LabelParams(0, -1), separator);
+    if (input.bad() || (input.fail() && !input.eof())) {
+        throw std::runtime_error("Ошибка чтения файла " + path.string());
+    }
     const auto titleColumn = csv.GetColumnIdx("title");
     const auto contentColumn = csv.GetColumnIdx("content"); //вообще предполагаю, что здесь int, вряд ли long long, но вдруг...
 
@@ -36,7 +42,7 @@ std::vector<std::unique_ptr<Document>>& CSVReader::read(
     const auto sourcePath = std::make_shared<std::filesystem::path>(path);
 
     for (std::size_t row = 0; row < rowCount; ++row) {
-        const auto cells = csv.GetRow<std::string>(row);
+        auto cells = csv.GetRow<std::string>(row);
 
         if (titleIndex >= cells.size() || contentIndex >= cells.size()) { //проверка на пустые столбцы
             throw std::runtime_error(
@@ -46,9 +52,11 @@ std::vector<std::unique_ptr<Document>>& CSVReader::read(
             );
         }
 
-        const auto& title = cells[titleIndex];
-        const auto& content = cells[contentIndex]; //а вот пустые надо фильтровать или нет?
-        readstream.push_back(std::make_unique<Document>(sourcePath, title, content));
+        auto& title = cells[titleIndex];
+        auto& content = cells[contentIndex];
+        readstream.push_back(std::make_unique<Document>(
+            sourcePath, std::move(title), std::move(content)
+        ));
     }
     return readstream;
 }

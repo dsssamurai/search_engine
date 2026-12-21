@@ -18,13 +18,20 @@ if(NOT TARGET rapidcsv::rapidcsv AND NOT TARGET rapidcsv)
     else()
         FetchContent_Declare(rapidcsv
             URL https://codeload.github.com/d99kris/rapidcsv/tar.gz/refs/tags/v8.90
-            URL_HASH SHA256=b827881309111ef25bc03123d57c73e169cbc64ed3037588fb175e44ee8eb40f
         )
         FetchContent_MakeAvailable(rapidcsv)
     endif()
 endif()
 if(NOT TARGET rapidcsv::rapidcsv)
     add_library(rapidcsv::rapidcsv ALIAS rapidcsv)
+endif()
+
+find_package(rapidfuzz CONFIG QUIET)
+if(NOT TARGET rapidfuzz::rapidfuzz)
+    FetchContent_Declare(rapidfuzz
+        URL https://codeload.github.com/rapidfuzz/rapidfuzz-cpp/tar.gz/refs/tags/v3.3.3
+    )
+    FetchContent_MakeAvailable(rapidfuzz)
 endif()
 
 find_package(OpenXLSX CONFIG QUIET)
@@ -37,7 +44,6 @@ if(NOT TARGET OpenXLSX::OpenXLSX)
     set(OPENXLSX_BUILD_SAMPLES OFF CACHE BOOL "Build OpenXLSX examples")
     FetchContent_Declare(OpenXLSX
         URL https://codeload.github.com/troldal/OpenXLSX/tar.gz/refs/tags/v0.5.1
-        URL_HASH SHA256=ad31b3774772c163472ec016020df66743879cbe3eaac770be3e198d950286b9
     )
     FetchContent_MakeAvailable(OpenXLSX)
 endif()
@@ -46,7 +52,6 @@ find_package(nlohmann_json CONFIG QUIET)
 if(NOT TARGET nlohmann_json::nlohmann_json)
     FetchContent_Declare(nlohmann_json
         URL https://codeload.github.com/nlohmann/json/tar.gz/refs/tags/v3.12.0
-        URL_HASH SHA256=4b92eb0c06d10683f7447ce9406cb97cd4b453be18d7279320f7b2f025c10187
     )
     FetchContent_MakeAvailable(nlohmann_json)
 endif()
@@ -59,6 +64,7 @@ target_compile_features(search_lib PUBLIC cxx_std_17)
 target_include_directories(search_lib PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_link_libraries(search_lib PRIVATE
     rapidcsv::rapidcsv
+    rapidfuzz::rapidfuzz
     OpenXLSX::OpenXLSX
     nlohmann_json::nlohmann_json
 )

@@ -1,4 +1,4 @@
-"#include "files/json.hpp"
+#include "files/json.hpp"
 #include <nlohmann/json.hpp>
 #include <cstddef>
 #include <filesystem>
@@ -6,6 +6,7 @@
 #include <memory>
 #include <stdexcept>
 #include <string>
+#include <utility>
 #include <vector>
 
 std::vector<std::unique_ptr<Document>>& JSONReader::read(
@@ -21,17 +22,21 @@ std::vector<std::unique_ptr<Document>>& JSONReader::read(
 
     nlohmann::json root;
     try {
+        input.exceptions(std::ios::badbit);
         root = nlohmann::json::parse(input);
-    } catch (const nlohmann::json::parse_error& error) {
+        if (input.bad() || (input.fail() && !input.eof())) {
+            throw std::runtime_error("Ошибка чтения");
+        }
+    } catch (const std::exception& error) {
         throw std::runtime_error(path.string() + ": " + error.what());
-    } //прикол самой библы, она сама возвращает ошибку, поэтому через try-catch
+    }
 
     if (!root.is_array()) {
         throw std::runtime_error("В файле " + path.string() + " ожидался массив документов");
     }
 
     for (std::size_t i = 0; i < root.size(); ++i) {
-        const auto& row = root.at(i); //аналог обращения по индексу
+        auto& row = root.at(i); //аналог обращения по индексу
         const auto location = path.string() + ": запись " + std::to_string(i + 1);
 
         if (!row.is_object()) {
@@ -44,15 +49,17 @@ std::vector<std::unique_ptr<Document>>& JSONReader::read(
             throw std::runtime_error(location + ": отсутствует поле title или content");
         }
 
-        const auto& title_val = row.at("title");
-        const auto& content_val = row.at("content");
+        auto& title_val = row.at("title");
+        auto& content_val = row.at("content");
         if (!title_val.is_string() || !content_val.is_string()) {
             throw std::runtime_error(location + ": поля title и content должны быть строками");
         }
 
-        std::string title = title_val.get<std::string>();
-        std::string content = content_val.get<std::string>();
-        readstream.push_back(std::make_unique<Document>(sourcePath, title, content));
+        auto& title = title_val.get_ref<std::string&>();
+        auto& content = content_val.get_ref<std::string&>();
+        readstream.push_back(std::make_unique<Document>(
+            sourcePath, std::move(title), std::move(content)
+        ));
     }
 
     return readstream;

@@ -19,6 +19,9 @@ std::vector<std::unique_ptr<Document>> DocumentLoader::LoadDocuments(
         if (reader == preparedDictionary.end() || !reader->second) {
             throw std::runtime_error("Неизвестный тип файла: " + path.string());
         }
+        if (!std::filesystem::is_regular_file(path)) {
+            throw std::runtime_error("Обычный файл не найден: " + path.string());
+        }
         reader->second->read(path, documents);
     }
     return documents;

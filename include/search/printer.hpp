@@ -40,8 +40,8 @@ public:
 
             std::cout << '\n';
 
-            double percent = 100.0 * current_ans.score
-                             / current_ans.tokenCount;
+            const double percent = current_ans.tokenCount == 0
+                ? 0.0 : 100.0 * current_ans.score / current_ans.tokenCount;
 
             std::cout << "   total: " << current_ans.score
                       << " of " << current_ans.tokenCount

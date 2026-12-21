@@ -45,9 +45,13 @@ struct Searcher::Impl {
         const auto tokens = Tokenizer::tokenize(query);
 
         std::vector<std::string> queryTokens;
+        std::unordered_set<std::string> seenInput;
         std::unordered_set<std::string> seen;
 
         for (const auto& token : tokens) {
+            if (!seenInput.insert(token).second) {
+                continue;
+            }
             std::string corrected = token;
             if (vocabulary.find(token) == vocabulary.end()) {
                 corrected = spellchecker->remove_mistakes(token);
