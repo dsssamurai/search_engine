@@ -2,6 +2,7 @@
 
 #include <cstddef>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <utility>
@@ -14,6 +15,7 @@ struct SearchResult { //для передачи уже после поиска, 
     std::vector<std::pair<std::string, std::size_t>> matches;
     std::size_t score;
     std::size_t tokenCount;
+    std::optional<float> similarity = std::nullopt;
 };
 struct SearchResponse {
     std::vector<SearchResult> results; //надо возвращать еще сообщение об изменениях
