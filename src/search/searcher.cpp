@@ -6,17 +6,13 @@
 #include "search/spellchecker.hpp"
 #include "search/tokenizer.hpp"
 
-namespace {
-
-struct DocumentStatistics { //для хранения словарей документов
-    const Document* document;
-    std::unordered_map<std::string, std::size_t> frequencies;
-    std::size_t tokenCount;
-};
-
-}
-
 struct Searcher::Impl {
+    struct DocumentStatistics { //для хранения словарей документов
+        const Document* document;
+        std::unordered_map<std::string, std::size_t> frequencies;
+        std::size_t tokenCount;
+    };
+
     std::vector<DocumentStatistics> documentStats;
     std::unordered_map<std::string, int> vocabulary; //для спеллчекера
     std::unique_ptr<Spellchecker> spellchecker;
