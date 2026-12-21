@@ -12,8 +12,8 @@ Spellchecker::Spellchecker(const std::unordered_map<std::string, int>& vocabular
         const auto leftLength = left.first.size();
         const auto rightLength = right.first.size();
 
-        return std::tie(leftLength, right.second)
-             < std::tie(rightLength, left.second);
+        return std::tie(leftLength, right.second, left.first)
+             < std::tie(rightLength, left.second, right.first);
     });
 }
 std::string Spellchecker::remove_mistakes(const std::string& token) const {
