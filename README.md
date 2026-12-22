@@ -27,7 +27,23 @@ cmake --build build -j4
 
 Первый раз собирается долго, потому что компилируются все библиотеки.
 
+Отладочная сборка (Debug) делается в отдельной папке:
+
+```bash
+cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
+cmake --build build-debug -j4
+```
+
+Запуск из неё такой же, меняется только путь: `./build-debug/apps/search` вместо `./build/apps/search`.
+
 ## Запуск
+
+У программы два режима:
+
+1. **По файлам** (`--docs`): документы читаются из CSV, JSON и XLSX, порядок определяется числом вхождений слов запроса.
+2. **По индексу FAISS** (`--index`): документы берутся из готового индекса, порядок определяется близостью эмбеддингов.
+
+За один запуск используется только один режим.
 
 Поиск по файлам:
 
@@ -38,13 +54,13 @@ cmake --build build -j4
 Поиск по индексу FAISS:
 
 ```bash
-./build/apps/search --index tests/data/index --query "cat" --top 2
+./build/apps/search --index data/index --query "cat" --top 2
 ```
 
 Выгрузить все документы из индекса в текстовый файл:
 
 ```bash
-./build/apps/search --index tests/data/index --dump dump.txt
+./build/apps/search --index data/index --dump dump.txt
 ```
 
 Аргументы:
@@ -76,10 +92,27 @@ cmake --build build -j4
 
 ## Тесты
 
+Юнит-тесты написаны на GoogleTest, лежат в `tests/` и собираются в отдельную программу `search_tests`. Каждый тест проверяет отдельный класс или функцию, программа `search` от тестов не зависит.
+
+| Файл | Что проверяется |
+|---|---|
+| `test_readers.cpp` | чтение CSV, JSON, XLSX и выбор ридера по расширению |
+| `test_tokenizer.cpp` | разбиение текста на слова |
+| `test_search.cpp` | документ, спеллчекер, поиск и ранжирование, вывод |
+| `test_faiss.cpp` | построение эмбеддинга и поиск по индексу |
+
+Тесты запускаются в отладочной сборке (Debug):
+
 ```bash
 cmake -S . -B build-debug -DCMAKE_BUILD_TYPE=Debug
 cmake --build build-debug -j4
 ctest --test-dir build-debug --output-on-failure
+```
+
+Запустить один тест или группу:
+
+```bash
+ctest --test-dir build-debug -R DocumentLoaderTest --output-on-failure
 ```
 
 ## Что где лежит
